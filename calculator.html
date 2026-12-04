@@ -1,0 +1,17 @@
+<script>
+  const num1 = Number(prompt("angka pertama"));
+  const num2 = Number(prompt("angka kedua"));
+  const operator = prompt("operator");
+  let total = 0;
+  if (operator === `+`) {
+    total = num1 + num2;
+  } else if (operator === `-`) {
+    total = num1 - num2;
+  } else if (operator === `/`) {
+    total = num1 / num2;
+  } else {
+    total = num1 * num2;
+  }
+
+  alert(total);
+</script>

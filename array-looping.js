@@ -1,6 +1,5 @@
 const fruit = ['anggur', 'jaruk', 'nanas']
 for ( let i = 0; i < fruit.length; i++){ //digunakan ketka ingin melooping atau menemukan suatu index dalam array
-    console.log(i)
     console.log(fruit[i]) 
 }
 
