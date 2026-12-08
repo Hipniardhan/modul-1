@@ -1,0 +1,30 @@
+<script>
+  const productName = [
+    "indomie",
+    "pepsodent",
+    "cheetos",
+    "oatside",
+    "sari roti",
+  ];
+  const productPrice = [3100, 19000, 11000, 9800, 4500];
+  const productStock = [200, 125, 300, 100, 350];
+  let printProduct = ``;
+
+  productName.forEach((item, index) => {
+    printProduct += `${index + 1}. ${item}\n`;
+  });
+
+  const nomor = Number(prompt(`${printProduct}\nMasukkan nomor product:`));
+  const index = nomor - 1;
+
+  if (nomor >= 1 && nomor <= productName.length) {
+    alert(
+      `Produk pilihanmu:\n\n` +
+        `Nama  : ${productName[index]}\n` +
+        `Harga : Rp ${productPrice[index].toLocaleString("id-ID")}\n` +
+        `Stok  : ${productStock[index]}`,
+    );
+  } else {
+    alert("Nomor product tidak ditemukan!");
+  }
+</script>

@@ -1,0 +1,88 @@
+<script>
+  /*
+     product structure:
+
+     [
+      {
+          nama: ... ,
+          price: ... ,
+          stock : .. ,
+      },
+      {
+          nama: ... ,
+          price: ... ,
+          stock : .. ,
+      },
+      {
+          nama: ... ,
+          price: ... ,
+          stock : .. ,
+      },
+     ]
+  */
+
+  class template {
+    constructor(name, price, stock) {
+      this.name = name;
+      this.price = price;
+      this.stock = stock;
+    }
+  }
+
+  class laptop extends template {
+    constructor(name, price, stock) {
+      super(name, price, stock);
+    }
+  }
+
+  const Laptop = [
+    new laptop("lenovo", 3000000, 30),
+    new laptop("macbook", 9000000, 10),
+    new laptop("dell", 4500000, 20),
+  ];
+  let printLaptop = "";
+  Laptop.forEach((value, index) => {
+    printLaptop += `${index + 1}. ${value?.name}: Rp.${value?.price} (${value?.stock}) \n`;
+  });
+
+  //DO WHILE
+
+  do {
+    var selectedProduct = prompt(`${printLaptop} \n Select product number :`);
+
+    if (selectedProduct < 1 || selectedProduct > Laptop.length) {
+      alert(`product not found`);
+    }
+  } while (selectedProduct < 1 || selectedProduct > Laptop.length);
+
+  let choosenProduct = Laptop[selectedProduct - 1]; //product yang dipilih
+
+  do {
+    var quantity = prompt(`input quantity : `);
+
+    if (quantity > choosenProduct.stock) alert(`indufficient product stock`);
+  } while (quantity > choosenProduct.stock);
+
+  let totalPrice = quantity * choosenProduct.price;
+  alert(
+    `${choosenProduct?.name}: ${quantity}x${choosenProduct.price} = Rp.${totalPrice.toLocaleString("id-ID")}`,
+  );
+
+  /*
+  punya gw nih, salah bzirrr
+
+
+  {
+    var hasilProduct = selectedProduct;
+    const nomor = hasilProduct;
+    const index = nomor - 1;
+    alert(
+      `Produk pilihanmu:\n\n` +
+        `Nama  : ${Laptop[index].name}\n` +
+        `Harga : Rp ${Laptop[index].price}\n` +
+        `Stok  : ${Laptop[index].stock}`,
+    );
+  }
+
+  */
+</script>
