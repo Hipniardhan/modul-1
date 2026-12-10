@@ -1,0 +1,74 @@
+<script>
+/*
+Soal Baru: Kalkulator Total Belanja & Diskon
+Buat fungsi hitungTotalBayar(daftarHarga) yang menerima array berisi harga barang.
+- Jumlahkan seluruh harga barang di dalam array.
+- Jika total belanja >= 100000, berikan diskon 10% (bayar 90%-nya).
+- Jika total belanja < 100000, tidak mendapat diskon.
+Kembalikan total akhir yang harus dibayar.
+
+Contoh:
+Input: [40000, 35000, 50000]
+Total awal: 125000 -> Diskon 10% -> Output: 112500
+
+Pseudocode:
+START
+  INPUT daftarHarga (array berisi angka harga barang)
+  SET totalAwal TO 0
+
+  FOR i FROM 0 TO (panjang daftarHarga - 1) DO
+    totalAwal = totalAwal + daftarHarga[i]
+  END FOR
+
+  IF totalAwal >= 100000 THEN
+    SET totalAkhir TO totalAwal - (totalAwal * 0.1)
+  ELSE
+    SET totalAkhir TO totalAwal
+  END IF
+
+  OUTPUT totalAkhir
+END
+*/
+
+function hitungTotalBayar(daftarHarga) {
+  let totalAwal = 0;
+
+  for (let i = 0; i < daftarHarga.length; i++) {
+    totalAwal += daftarHarga[i];
+  }
+
+  if (totalAwal >= 100000) {
+    return totalAwal - totalAwal * 0.1;
+  }
+
+  return totalAwal;
+}
+
+// 1. INPUT
+const inputHarga = prompt(
+  "Masukkan daftar harga belanjaan (pisahkan dengan koma):",
+  "40000, 35000, 50000"
+);
+
+if (inputHarga !== null && inputHarga.trim() !== "") {
+  const arrayHarga = inputHarga
+    .split(",")
+    .map((harga) => Number(harga.trim()));
+
+  if (arrayHarga.some(isNaN)) {
+    alert("Input tidak valid! Masukkan hanya angka yang dipisahkan koma.");
+  } else {
+    const totalBayar = hitungTotalBayar(arrayHarga);
+    const pesan = `Daftar Harga: [${arrayHarga.join(", ")}] -> Total Bayar: Rp${totalBayar}`;
+
+    // 2. ALERT
+    alert(pesan);
+
+    // 3. PRINT
+    document.write(pesan);
+    console.log(pesan);
+  }
+} else {
+  alert("Input dibatalkan atau kosong.");
+}
+</script>
