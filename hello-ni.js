@@ -455,3 +455,61 @@ function swapKeyValue(arr) {
 
 console.log(swapKeyValue([{ name: "David", age: 20 }]));
 // Output: [ { '20': 'age', David: 'name' } ]
+
+//=================================================================================================================================
+//level 6
+/*
+Diberikan array prices di mana prices[i] adalah harga saham pada hari ke-i. 
+Tentukan keuntungan maksimal yang bisa didapat dari satu kali beli 
+dan satu kali jual di hari setelahnya (beli wajib sebelum jual). 
+Jika tidak ada keuntungan yang bisa didapat, kembalikan 0.   
+Input: prices = [7, 1, 5, 3, 6, 4] -> 
+Output: 5 (Beli di hari ke-2 seharga 1, 
+jual di hari ke-5 seharga 6, profit 6 - 1 = 5)
+
+sudecode :
+START
+  INPUT prices (array berisi harga harian)
+  SET hargaTerendah TO prices[0]
+  SET maxProfit TO 0
+
+  FOR i FROM 1 TO (panjang prices - 1) DO
+    SET hargaHariIni TO prices[i]
+
+    IF hargaHariIni < hargaTerendah THEN
+      hargaTerendah = hargaHariIni
+    ELSE
+      SET potensiProfit TO hargaHariIni - hargaTerendah
+      IF potensiProfit > maxProfit THEN
+        maxProfit = potensiProfit
+      END IF
+    END IF
+  END FOR
+
+  OUTPUT maxProfit
+END
+*/
+
+function maxProfit(prices) {
+  let hargaTerendah = prices[0];
+  let maxProfit = 0;
+
+  for (let i = 1; i < prices.length; i++) {
+    const hargaHariIni = prices[i];
+
+    if (hargaHariIni < hargaTerendah) {
+      hargaTerendah = hargaHariIni;
+    } else {
+      const potensiProfit = hargaHariIni - hargaTerendah;
+      if (potensiProfit > maxProfit) {
+        maxProfit = potensiProfit;
+      }
+    }
+  }
+
+  return maxProfit;
+}
+
+console.log(maxProfit([7, 1, 5, 3, 6, 4])); // 5
+console.log(maxProfit([7, 6, 4, 3, 1]));    // 0
+
